@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ucapan Lebaran</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    overflow: hidden;
+    color: white;
+}
+
+video {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: -1;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+.active {
+    display: flex;
+    animation: fade 1s;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    background: gold;
+    cursor: pointer;
+}
+
+.envelope-img {
+    width: 180px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.envelope-img:hover {
+    transform: scale(1.1);
+}
+
+.paper {
+    width: 95%;
+    max-width: 800px;
+    height: 70vh;
+    background: #fff8dc;
+    color: black;
+    padding: 30px;
+    border-radius: 15px;
+    overflow-y: auto;
+    display: none;
+    animation: muncul 0.8s;
+}
+
+@keyframes muncul {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+#typingText {
+    border-right: 2px solid black;
+    white-space: pre-line;
+    animation: blink 0.7s infinite;
+    line-height: 1.6;
+    font-size: 16px;
+    text-align: justify;    
+    padding: 10px;            
+    word-spacing: 2px;       
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- VIDEO -->
+<video autoplay muted loop>
+    <source src="bg.mp4" type="video/mp4">
+</video>
+
+<!-- BACKSOUND -->
+<audio id="bgMusic" loop>
+    <source src="music.mpeg"audio/mpeg">
+</audio>
+
+<div class="overlay"></div>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="slide1">
+    <h1>🌙 Halooo Wanitaa hebattkuu 🌙</h1>
+    <p>Semangatt yaa puasanyaa harii iniii!!!</p>
+    <button onclick="nextSlide(2)">Lanjut ➡</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="slide2">
+    <h2>💌 Pesan Spesial 💌</h2>
+
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+         class="envelope-img"
+         id="amplop"
+         onclick="bukaPesan()">
+
+    <div class="paper" id="paperBox">
+        <p id="typingText"></p>
+    </div>
+
+    <button onclick="nextSlide(3)">Lanjut ➡</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="slide3">
+    <h2>🎁 THR Untuk Ndukk 🎁</h2>
+    <p>Klik tombol nya yaa👇</p>
+
+    <a href="https://link.dana.id/danakaget?c=saex2zh4u&r=dhR5pc&orderId=20260319101214054515010300166922668976684" target="_blank">
+        <button>Ambil THR dari Riko 💸</button>
+    </a>
+</div>
+
+<script>
+let text = `Haiii ndukkk, haii perempuan hebatt, perempuan kuatt✊🙌👋
+
+Gimana kabarnya harii inii? Puasanya lancarr teruss yaa sampee akhir Ramadhan aamiin🤲
+1 bulan penuh ramadhan tahun ini udah hampir kita lewatin yaa.. semoga semua yang udah kita lakuin dalam 1 bulan ini bisa menjadi amal ibadah buat kita nanti nya ya ndukk
+
+Haii ndukk..
+Dariii website ini mass mauu bilang terimakasih terimakasih dan terimakasih.. sudah menjadi salah satu manusia yang bisa bikin mass semangat bikin mass hidup dalam menjalani hari hari yaa.. mass sangat bersyukur banget masihh bisa ketemu dengan ndukk
+
+Sekarang kita udahh bener" sejauh ini yaa ndukk.. dengan semakin renggang nya kita chat juga sekarang udahh mulai jarang.. gapapa mungkin yaah ini lah kenyataan yang bakalan mass dapetin.. hehehe😌
+Udahh 9 Bulan yaa ndukk.. tapii ternyata sama ajaa nggak ada hasil nya yang ada ndukk sekarang udahh nyaman dengan kondisi dengan orang baruu yaa.. gapapa ndukk..hehehe ini adalah lebaran mass yang nggak sama seperti lebaran" sebelumnya
+
+Ohh iyaa mass disini selalu ada selalu buatt siska selalu doainn siska dimana pun kondisinya.. semoga selalu diberikan kesehatan lancar terus dalam jalani segala hal.. selalu menunggu kabar darii ndukk..
+Semoga allah selalu mempermudah proses mu yaa ndukk.. skripsi lancar lulus dengan tepat dan dimudahkan jalan nya dalam mencari pekerjaan dan menggapai mimpi dan cita-cita yaa..
+
+Karena ramadhan sebentar lagi berakhir
+Mass mauu minta maaf yaa apabila selama ndukk kenal mass atau siska kenal Riko.. ada salahh perbuatan, ucapan atau tingkah laku yang tidak baik
+
+🙏Mass minta maaf yaa🙏
+Semoga dengan kembalinya dengan idul Fitri bisa membersihkan diri kita dari segala hal didunia
+
+🕌Minal Aidin walfaizin 
+Selamat hari raya idul Fitri yaa ndukk.
+Mohon maaf lahir dan batin🕌
+Kirim salam buat keluarga dirumah yaa
+
+Nanti setelah ini jangan keluar dulu yaa ada sesuatu( yaa walaupun nggak seberapa gapapa diterima yaa)`;
+
+// typing
+let index = 0;
+let speed = 30;
+
+function typeEffect() {
+    if (index < text.length) {
+        let el = document.getElementById("typingText");
+        el.innerHTML += text.charAt(index);
+        index++;
+
+        let paper = document.getElementById("paperBox");
+        paper.scrollTop = paper.scrollHeight;
+
+        setTimeout(typeEffect, speed);
+    }
+}
+
+// 🔊 MUSIC CONTROL
+let music = document.getElementById("bgMusic");
+music.volume = 0; // mulai dari 0
+
+function fadeInMusic() {
+    let vol = 0;
+    let interval = setInterval(() => {
+        if (vol < 0.3) { // volume max kecil (30%)
+            vol += 0.02;
+            music.volume = vol;
+        } else {
+            clearInterval(interval);
+        }
+    }, 200);
+}
+
+// buka pesan + mulai musik
+function bukaPesan() {
+    document.getElementById("amplop").style.display = "none";
+
+    let paper = document.getElementById("paperBox");
+    paper.style.display = "block";
+
+    document.getElementById("typingText").innerHTML = "";
+    index = 0;
+    typeEffect();
+
+    // ▶️ START MUSIC DI SINI
+    music.play();
+    fadeInMusic();
+}
+
+function nextSlide(n) {
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+    document.getElementById('slide' + n).classList.add('active');
+}
+</script>
+
+</body>
+</html>
